@@ -43,10 +43,6 @@ export function LoginForm({ className, ...props }) {
       toast.error("All fields are required");
     } else if (data.password.length < 6) {
       toast.error("Password must be 6 chars long");
-    } else if (
-      users.find((u) => u.email !== data.email && u.password !== data.password)
-    ) {
-      toast.error("Invalid credentials.");
     } else {
       const user = users.find(
         (u) => u.email === data.email && u.password === data.password,
