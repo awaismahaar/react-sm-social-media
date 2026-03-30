@@ -51,6 +51,10 @@ export function LoginForm({ className, ...props }) {
       const user = users.find(
         (u) => u.email === data.email && u.password === data.password,
       );
+      if (!user) {
+        toast.error("Invalid credentials.");
+        return;
+      }
       saveSession(user);
       toast.success("User logged in successfully!");
       setData({
